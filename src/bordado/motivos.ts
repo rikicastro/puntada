@@ -1,5 +1,5 @@
 // Biblioteca de motivos: rejillas, no imágenes. Cada letra es un hilo: a = principal, b, c, d = los demás. El punto es tela.
-export type Motivo = { id: string; nombre: string; filas: string[]; temas: string[]; propio?: boolean };
+export type Motivo = { id: string; nombre: string; filas: string[]; temas: string[]; propio?: boolean; linea?: boolean };
 const m = (id: string, nombre: string, temas: string, filas: string): Motivo => ({ id, nombre, temas: temas.split(' '), filas: filas.trim().split(/\s+/) });
 
 export const MOTIVOS: Motivo[] = [

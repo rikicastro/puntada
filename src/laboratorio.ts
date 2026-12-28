@@ -4,6 +4,9 @@ import { cargarImagen } from './motor/gl';
 import * as E from './materiales/estampas';
 import { agujeros, cruces, hilvan, larga, relleno, type Celda } from './bordado/puntadas';
 import { CENEFAS, MOTIVOS } from './bordado/motivos';
+import { palabra } from './bordado/letras';
+import { TRAZOS, labrar } from './bordado/composicion';
+import { puntoAtras } from './bordado/simbolos';
 import * as M from './materiales/papeles';
 import type { Capa, Curva } from './motor/lienzo';
 import { lienzo2d } from './foto/tratamiento';
@@ -50,7 +53,11 @@ escenas.lamina = () => {
   MOTIVOS.forEach((mo, i) => { const cx = (i % N) * 25, cy = Math.floor(i / N) * 23; hs.push(...cruces(celdas(mo.filas, cx + Math.floor((25 - mo.filas[0].length) / 2), cy + Math.floor((22 - mo.filas.length) / 2), col))); });
   return [{ id: 'l', z: 0, caja: mundo, capas: [{ t: 'hilos', hebras: hs }] }];
 };
+const grupo = (g: string[][], cols: number, dx: number, dy: number, col: Record<string, string>) => { const hs: ReturnType<typeof cruces> = []; g.forEach((f, i) => hs.push(...cruces(celdas(f, (i % cols) * dx, Math.floor(i / cols) * dy, col)))); return [{ id: 'l', z: 0, caja: mundo, capas: [{ t: 'hilos' as const, hebras: hs }] }]; };
+escenas.letras = () => grupo((q.get('t') ?? 'abcdefghijklm|nñopqrstuvwxyz|ABCDEFG|HIJKLMN|OPQRSTU|VWXYZ&|0123456789!?').split('|').map(t => palabra(t, +(q.get('h') ?? 8))), +(q.get('c') ?? 1), 100, +(q.get('dy') ?? 25), { a: '#c5121f' });
+escenas.simbolos = () => { const c = [q.get('a') ?? '#c5121f', q.get('b') ?? '#c5121f']; const hs = TRAZOS.flatMap((s, i) => puntoAtras(s, (i % 6) * 58 + Math.round((54 - s.w) / 2), Math.floor(i / 6) * 60 + Math.round((56 - s.h) / 2), c)); return [{ id: 'l', z: 0, caja: mundo, capas: [{ t: 'hilos' as const, hebras: hs }] }]; };
 escenas.cenefas = () => { const col: Record<string, string> = { a: '#c5121f', b: '#f5c400', c: '#0e5a3c', d: '#17294f' }; const hs: ReturnType<typeof cruces> = []; CENEFAS.forEach((c, i) => { const x0 = (i % 2) * 52, y0 = Math.floor(i / 2) * 10, L = c.filas[0].length; hs.push(...cruces(celdas(c.filas.map(f => f.repeat(Math.ceil(46 / L)).slice(0, 46)), x0, y0, col))); }); return [{ id: 'l', z: 0, caja: mundo, capas: [{ t: 'hilos', hebras: hs }] }]; };
+escenas.labor = () => { const o: Objeto[] = []; ([['silla1', 46, 33, { forma: 'letras', ancla: 'ai', texto: 'me lo pido' }, ['rojo']], ['auriculares1', 44, 34, { forma: 'linea', ancla: 'bd', simbolo: 's-enredadera' }, ['rojo', 'azulon']], ['camara0', 32, 43, { forma: 'linea', ancla: 'ad', simbolo: 's-rosa' }, ['fucsia', 'botella']], ['vinilo0', 46, 32, { forma: 'linea', ancla: 'bi', simbolo: 's-orla' }, ['amarillo', 'rojo']]] as const).forEach(([n, w, h, l, hilos], i) => { const x = (i % 2) * 86, y = Math.floor(i / 2) * 60; const img = { w: h === 43 ? 3 : w, h: h === 43 ? 4 : h }; const c = { lugar: { x, y, ancho: w, giro: 0, z: 0 }, foto: { id: '', ...img }, tratamiento: 'bn', hilos, labor: { variante: 'bordes', semilla: 11 + i, ...l } } as never; o.push({ id: n, z: i, caja: mundo, capas: [pon(E.foto(n, fot(n), w, h, 'bn', 1.2), x, y, [.03, -.025, .02, -.04][i], .14, .07), hil(labrar(c).hebras)] }); }); return o; };
 const bloque = { t: 'hilos' as const, hebras: cruces([]) };
 if (q.get('forma') === 'bloque') { const im = await cargarImagen('/@fs' + q.get('foto')); const [, x] = lienzo2d(46, 34); x.drawImage(im, 1, 1, 44, 32); const c: Celda[] = []; for (let y = 9; y < 25; y++) for (let k = -2; k < 48; k++) { if (Math.floor((k + 2) / 13) % 1 || (k + 2) % 13 > 9) continue; const d = x.getImageData(Math.min(45, Math.max(0, k)), y, 1, 1).data; const z = (v: number) => Math.round(v / 28) * 28; if (k < 0 || k > 45) continue; c.push({ x: k - 23, y: y - 17, color: '#' + ((1 << 24) | (Math.min(255, z(d[0])) << 16) | (Math.min(255, z(d[1])) << 8) | Math.min(255, z(d[2]))).toString(16).slice(1) }); } bloque.hebras = cruces(c, .5); }
 L.objetos = escenas[q.get('e') ?? 'uno'](); L.pedir();

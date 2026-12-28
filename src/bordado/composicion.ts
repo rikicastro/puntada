@@ -3,6 +3,9 @@ import type { Hebra, Vec } from '../motor/lienzo';
 import { altoDe, CATEGORIAS, type Ancla, type Cosa, type Forma, type Labor, type Material } from '../datos/tipos';
 import { azar, elige, entre } from './semilla';
 import { CENEFAS, MOTIVOS, type Motivo } from './motivos';
+import { FRASES, admite, palabra } from './letras';
+import { LINEAS } from './lineas';
+import { SIMBOLOS, puntoAtras, type Simbolo } from './simbolos';
 import { hex } from './hilos';
 import { cruces, hilvan, larga, relleno, type Celda } from './puntadas';
 
@@ -12,6 +15,7 @@ const SX: Record<Ancla, number> = { ai: -1, ad: 1, bi: -1, bd: 1 }, SY: Record<A
 /** Hilo de cada letra del motivo. Con un solo hilo, todo sale de esa madeja. */
 const letra = (c: string, h: string[]) => { const i = c.charCodeAt(0) - 97; return hex(h[i] ?? h[i % h.length] ?? h[0]); };
 
+export const TRAZOS: Simbolo[] = [...SIMBOLOS, ...LINEAS];
 export function buscaMotivo(id: string | undefined, propios: Motivo[]) { return MOTIVOS.find(m => m.id === id) ?? propios.find(m => m.id === id) ?? MOTIVOS[0]; }
 
 export function labrar(c: Cosa, propios: Motivo[] = []): Labrado {
@@ -30,6 +34,14 @@ export function labrar(c: Cosa, propios: Motivo[] = []): Labrado {
       for (let k = 0; k < largo; k++) for (let j = 0; j < alto; j++) { const q = ce.filas[j][k % L]; if (q === '.') continue; let x: number, y: number; if (vertical) { x = E.x - (sx > 0 ? alto - 2 : 2) + j; y = sy > 0 ? dy - 2 - k : dy + mh + 1 + k; } else { y = E.y - (sy > 0 ? alto - 1 : 1) + j; x = sx > 0 ? dx - 2 - k : dx + mw + 1 + k; } if (ocupada.has(x + ',' + y)) continue; celdas.push({ x: ox + x, y: oy + y, color: letra(q, H) }); }
     }
     hebras = cruces(celdas);
+  } else if (l.forma === 'letras') {
+    // como en la referencia: cada palabra en un borde distinto, medio fuera y medio dentro
+    const ps = admite(l.texto ?? '').trim().split(/\s+/).filter(Boolean); const grupos = ps.length <= 3 ? ps : [ps.slice(0, Math.ceil(ps.length / 3)).join(' '), ps.slice(Math.ceil(ps.length / 3), Math.ceil(ps.length * 2 / 3)).join(' '), ps.slice(Math.ceil(ps.length * 2 / 3)).join(' ')].filter(Boolean);
+    const alto = w >= 62 ? 9 : w >= 34 ? 7 : 5; const izq = sx < 0; const sitios = grupos.length === 1 ? [[sx, sy * .74]] : grupos.length === 2 ? [[izq ? -1 : 1, -.78], [izq ? 1 : -1, .74]] : [[izq ? -1 : 1, -.8], [izq ? 1 : -1, -.02], [izq ? -1 : 1, .82]];
+    grupos.forEach((t, i) => { const f = palabra(t, alto), fw = f[0].length, fh = f.length, [lado, v] = sitios[i]; const x0 = Math.round(lado * hw - fw / 2 + lado * fw * entre(r, .04, .16)), y0 = Math.round(v * hh - fh / 2); const cel: Celda[] = []; f.forEach((q, j) => [...q].forEach((c, k) => { if (c !== '.') cel.push({ x: ox + x0 + k, y: oy + y0 + j, color: col(i) }); })); hebras.push(...cruces(cel, .47)); });
+  } else if (l.forma === 'linea') {
+    const s = TRAZOS.find(q => q.id === l.simbolo) ?? TRAZOS[0]; const e = Math.min(1.7, Math.max(.7, (s.w > s.h * 1.7 ? w * .92 / s.w : h * .88 / s.h))), sw = s.w * e, sh = s.h * e; const ancha = s.w > s.h * 1.7;
+    const x0 = ancha ? -sw / 2 + sx * w * entre(r, .1, .24) : E.x - sw / 2 + sx * sw * entre(r, .08, .2), y0 = ancha ? E.y - sh / 2 : -sh / 2 + sy * h * entre(r, .1, .3); hebras = puntoAtras(s, ox + Math.round(x0), oy + Math.round(y0), H.map(hex), e, sx > 0, ancha && sy < 0);
   } else if (l.forma === 'hebra') {
     const f = { x: Math.round(((l.foco?.[0] ?? .5) - .5) * w), y: Math.round(((l.foco?.[1] ?? .5) - .5) * h) };
     if (l.variante === 'rayos') {
@@ -111,9 +123,11 @@ export function proponer(c: Cosa, img: CanvasImageSource | undefined, tanda: num
   const cruz = (k: number): Labor => ({ forma: 'cruz', variante: r() < .35 && h > 24 ? 'lado' : 'esquina', ancla: ancla(k), semilla: semilla(), motivo: (tanda === 0 && directos.length ? elige(r, directos) : elige(r, tema)).id, cenefa: r() < .42 && w > 26 ? elige(r, CENEFAS).id : undefined });
   const hebra = (k: number): Labor => ({ forma: 'hebra', variante: elige(r, ['rayos', 'red', 'orbita', 'zigzag', 'rayos']), ancla: ancla(k), semilla: semilla(), foco: mir?.foco ?? [.5, .5] });
   const rell = (k: number): Labor => ({ forma: 'relleno', variante: elige(r, ['triangulos', 'fleco', 'solapa']), ancla: ancla(k), semilla: semilla() });
+  const linea = (k: number): Labor => { const t = TRAZOS.filter(q => q.temas.some(z => temas.includes(z))); return { forma: 'linea', variante: 'borde', ancla: ancla(k), semilla: semilla(), simbolo: elige(r, t.length ? t : TRAZOS).id }; };
+  const letras = (k: number): Labor => ({ forma: 'letras', variante: 'bordes', ancla: ancla(k), semilla: semilla(), texto: elige(r, FRASES) });
   const bloq = (): Labor => { const s = semilla(), v = elige(r, w > 22 ? ['ventanas', 'banda', 'diagonal', 'orilla'] : ['banda', 'orilla']); return { forma: 'bloque', variante: v, ancla: ancla(0), semilla: s, bloque: bloqueDe(img!, w, h, v, s, mir!) }; };
-  const menu: Record<Forma, (k: number) => Labor> = { cruz, hebra, relleno: rell, bloque: bloq }; const formas: Forma[] = img ? (tanda % 2 ? ['relleno', 'cruz', 'bloque'] : ['cruz', 'hebra', 'bloque']) : ['cruz', 'hebra', 'relleno'];
-  if (tanda % 3 === 2 && img) formas.splice(0, 3, 'hebra', 'relleno', 'cruz'); return formas.map((f, k) => menu[f](k));
+  const menu: Record<Forma, (k: number) => Labor> = { cruz, letras, linea, hebra, relleno: rell, bloque: bloq }; const ruedas: Forma[][] = [['linea', 'letras', 'bloque'], ['cruz', 'hebra', 'letras'], ['linea', 'relleno', 'cruz'], ['letras', 'bloque', 'hebra']];
+  const formas = ruedas[tanda % ruedas.length].map(f => f === 'bloque' && !img ? 'cruz' as const : f); return formas.map((f, k) => menu[f](k));
 }
 
 /** Como mucho dos materiales, y con una función: el precio en una etiqueta, la nota en un papel, la categoría en el retal. */

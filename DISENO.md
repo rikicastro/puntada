@@ -17,6 +17,8 @@
 | Duque, margen blanco | La foto es una copia en papel con margen y perforaciones visibles. |
 | Duque, sobres de semillas | Tickets y etiquetas también se cosen: las puntadas pasan por encima de ellos. |
 | Diane Meyer | El bloque puede ocupar una franja entera de la foto; se limita a unos 14 hilos para que se lea como bordado y no como píxeles. |
+| Letras de la referencia | Cursiva inglesa propia de un trazo, en cruces. Cada palabra va en un borde distinto de la foto, medio dentro y medio fuera. |
+| Arte con puntos de texto (emojicombos) | Símbolos ornamentales cosidos a punto atrás: volutas que se afinan, rosas de arcos, estrellas huecas y finales en puntitos. Sin equis, para que la línea se lea seguida. |
 | Selvedge | Hebras con torsión, borde irregular, pelillos y extremos afinados. Aquí se consigue con otra técnica: una tira de hilo calculada fibra a fibra (normales, oclusión y transparencia) e iluminada en WebGL. |
 | Jackie Zhang | Los papeles tienen un borde roto con el alma blanca del papel a la vista. Las piezas se levantan al cogerlas. |
 

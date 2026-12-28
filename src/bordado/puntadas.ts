@@ -71,6 +71,6 @@ export function relleno(pol: Vec[], colores: string[], dir: 0 | 1 | 2 | 3, op: {
 /** Los agujeros que deja o pide una hebra. */
 export function agujeros(hs: Hebra[], donde: (x: number, y: number) => 'papel' | 'tela' | null, desde = 0): Hebra[] {
   const v = new Set<string>(), o: Hebra[] = [];
-  for (let i = desde; i < hs.length; i++) for (const [x, y] of [[hs[i].x0, hs[i].y0], [hs[i].x1, hs[i].y1]]) { const rx = Math.round(x), ry = Math.round(y), k = rx + ',' + ry; if (v.has(k)) continue; v.add(k); const d = donde(rx, ry); if (!d) continue; const r = deCelda(rx, ry, 9); o.push({ x0: rx + entre(r, -.03, .03), y0: ry, x1: rx + .01, y1: ry, color: d === 'papel' ? '#2a221c' : '#3a2f25', grosor: d === 'papel' ? entre(r, .13, .17) : .2, semilla: 0, agujero: d }); }
+  for (let i = desde; i < hs.length; i++) for (const [x, y] of [[hs[i].x0, hs[i].y0], [hs[i].x1, hs[i].y1]]) { const rx = Math.round(x * 4) / 4, ry = Math.round(y * 4) / 4, k = rx + ',' + ry; if (v.has(k)) continue; v.add(k); const d = donde(rx, ry); if (!d) continue; const r = deCelda(rx, ry, 9); o.push({ x0: rx + entre(r, -.03, .03), y0: ry, x1: rx + .01, y1: ry, color: d === 'papel' ? '#2a221c' : '#3a2f25', grosor: d === 'papel' ? entre(r, .13, .17) : .2, semilla: 0, agujero: d }); }
   return o;
 }
