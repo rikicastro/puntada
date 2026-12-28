@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.navegadores/
+.wrangler/
+.dev.vars*
+.env*
+capturas/
+*.log
+.DS_Store
+# Nunca al repo público: referencias, materiales y datos personales
+referencia.*
+referencias/
+materiales/
+datos/
+herramientas/.venv/
