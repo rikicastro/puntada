@@ -29,7 +29,7 @@ export class Lienzo {
   cam = { x: 0, y: 0, zoom: 14 };          // zoom: píxeles CSS por celda
   objetos: Objeto[] = [];
   ancho = 1; alto = 1; dpr = 1;
-  alPintar?: (dt: number) => boolean;      // devuelve true si quiere otro fotograma
+  tareas = new Set<(dt: number) => boolean>(); // cada una devuelve true si quiere otro fotograma
   presupuesto = 260e6;                     // bytes de texturas
   private progs!: { tela: Programa; pieza: Programa; hilo: Programa; curva: Programa };
   private tex!: { tela: WebGLTexture; mancha: WebGLTexture; hilo: WebGLTexture };
@@ -38,7 +38,7 @@ export class Lienzo {
   private sucio = true; private t0 = 0; private reloj = 0; private imagenes: HTMLImageElement[] = [];
   lista = false;
 
-  constructor(public canvas: HTMLCanvasElement) {}
+  constructor(public canvas: HTMLCanvasElement, private guarda = false) {}
 
   async preparar(base = import.meta.env.BASE_URL) {
     this.imagenes = await Promise.all(['aida', 'mancha', 'hilo'].map(n => cargarImagen(`${base}tex/${n}.webp`)));
@@ -48,7 +48,7 @@ export class Lienzo {
     this.pedir();
   }
   private montar() {
-    const gl = this.canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false })!;
+    const gl = this.canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: this.guarda })!;
     if (!gl) throw new Error('Este navegador no tiene WebGL2');
     this.gl = gl;
     this.progs = { tela: programa(gl, S.telaV, S.telaF), pieza: programa(gl, S.piezaV, S.piezaF), hilo: programa(gl, S.hiloV, S.hiloF), curva: programa(gl, S.curvaV, S.curvaF) };
@@ -70,7 +70,7 @@ export class Lienzo {
   private pintar(t: number) {
     if (!this.lista) return;
     const dt = Math.min(.05, (t - this.t0) / 1000 || .016); this.t0 = t;
-    const sigue = this.alPintar?.(dt) ?? false;
+    let sigue = false; for (const f of [...this.tareas]) sigue = f(dt) || sigue;
     const muelles = this.moverHilos(dt);
     if (this.sucio || sigue || muelles) { this.sucio = false; this.escena(this.canvas.width, this.canvas.height, this.cam.x, this.cam.y, this.cam.zoom * this.dpr); }
     this.limpiar();
@@ -208,6 +208,8 @@ export class Lienzo {
     this.tirar();
   }
   private tirar() { while (this.enCola < 3 && this.cola.length) { const f = this.cola.shift()!; this.enCola++; f().finally(() => { this.enCola--; this.tirar(); }); } }
+  /** Pinta ya, sin esperar al siguiente fotograma. */
+  ahora() { this.sucio = true; this.pintar(performance.now()); }
   /** ¿Queda alguna textura por llegar? */
   get pendiente() { return this.cola.length + this.enCola > 0; }
   private limpiar() {

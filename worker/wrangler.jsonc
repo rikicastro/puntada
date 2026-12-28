@@ -1,9 +1,14 @@
 {
+  // El token de GitHub y la frase no están aquí: se guardan con «wrangler secret put».
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "puntada",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
-  "observability": { "enabled": false }
+  "observability": { "enabled": false },
+  "vars": { "REPO": "rikicastro/puntada-datos", "WEB": "https://rikicastro.github.io", "MODELO": "@cf/mistralai/mistral-small-3.1-24b-instruct" },
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "GUARDIA", "class_name": "Guardia" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Guardia"] }]
 }

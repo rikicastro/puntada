@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puntada</title>
+<meta name="description" content="Tablero de deseos bordado a punto de cruz">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efe6d2">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob: https://puntada.rikicastro.workers.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Puntada">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icono-192.png">
+<link rel="apple-touch-icon" href="/icono-180.png">
+<link rel="stylesheet" href="/src/estilo.css">
+</head>
+<body>
+<a class="salto" href="#lista">Ir a la lista accesible</a>
+<canvas id="tela" tabindex="0" role="img" aria-label="Tablero bordado. Para leerlo con lector de pantalla, abre la lista."></canvas>
+<p id="vacio" hidden>Tu tela está sin estrenar.<br><button type="button" id="primera">Dar la primera puntada</button></p>
+<nav id="orillo" aria-label="Controles"></nav>
+<section id="hoja" hidden></section>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -9,7 +9,8 @@ capturas/
 .DS_Store
 # Nunca al repo público: referencias, materiales y datos personales
 referencia.*
-referencias/
-materiales/
-datos/
+/referencias/
+/materiales/
+/datos/
 herramientas/.venv/
+public/recorte/ort-*
