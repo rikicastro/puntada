@@ -1,4 +1,4 @@
-// Dibujos de un trazo, cosidos a punto atrás. Recorridos propios, en celdas. Los trazos se separan con «/».
+// Dibujos de un trazo, cosidos en cruces. Recorridos propios, en celdas. Los trazos se separan con «/».
 import { curva } from './trazo';
 import { hecho, type Linea, type Simbolo } from './simbolos';
 /** «|» recto, «!» sin espejo, «b:» cambia de hilo. `eje`: se repite en espejo. */

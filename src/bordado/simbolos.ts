@@ -1,9 +1,8 @@
-// Símbolos de trazo fluido, cosidos a punto atrás: una línea seguida que engorda y se afina, sin cuadraditos.
+// Símbolos de trazo fluido, cosidos en punto de cruz: una fila de equis que sigue la curva.
 // Las volutas son espirales de Euler (la curvatura crece poco a poco), que es como gira una mano de verdad.
 import type { Hebra } from '../motor/lienzo';
-import { azar, entre } from './semilla';
-import { curva } from './trazo';
-import { tono } from './puntadas';
+import { curva, puntear } from './trazo';
+import { cruces, type Celda } from './puntadas';
 
 type P = [number, number];
 /** Un trazo: puntos, hilo (0 principal…), peso, y si acaba en puntitos. */
@@ -52,19 +51,12 @@ export const SIMBOLOS: Simbolo[] = (() => {
   return o;
 })();
 
-/** Un símbolo a hebras de punto atrás, en (ox, oy). Los extremos caen a cuartos de celda: en una línea fina se pincha también entre agujeros, y así la curva sale redonda. */
-export function puntoAtras(s: Simbolo, ox: number, oy: number, hilos: string[], esc = 1, volteaX = false, volteaY = false): Hebra[] {
-  const o: Hebra[] = [], r = azar(s.w * 131 + s.h * 17 + s.lineas.length); const med = (v: number) => Math.round(v * 4) / 4;
-  for (const l of s.lineas) {
-    const p = l.p.map(([a, b]) => [ox + (volteaX ? s.w - a : a) * esc, oy + (volteaY ? s.h - b : b) * esc] as P); let L = 0; const acu = p.map((q, i) => i ? (L += Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1])) : 0); if (L < .5) continue;
-    const hex = hilos[l.hilo % hilos.length], cerrada = Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]) < .3;
-    const hoyos: { q: P; s: number }[] = [{ q: [med(p[0][0]), med(p[0][1])], s: 0 }]; let u = 0;
-    for (let i = 1; i < p.length; i++) { // puntada larga en recto y corta en la curva
-      const a = Math.atan2(p[i][1] - p[i - 1][1], p[i][0] - p[i - 1][0]), j = Math.min(p.length - 1, i + 3), b = Math.atan2(p[j][1] - p[j - 1][1], p[j][0] - p[j - 1][0]); let g = Math.abs(b - a); if (g > Math.PI) g = 2 * Math.PI - g; const quiere = Math.max(.75, 2 - g * 5);
-      if (acu[i] - acu[u] >= quiere || i === p.length - 1) { const q: P = [med(p[i][0]), med(p[i][1])], z = hoyos[hoyos.length - 1].q; if (q[0] !== z[0] || q[1] !== z[1]) hoyos.push({ q, s: acu[i] }); u = i; }
-    }
-    for (let i = 1; i < hoyos.length; i++) { const a = hoyos[i - 1], b = hoyos[i], t = (a.s + b.s) / 2 / L; const afina = cerrada ? 1 + .14 * Math.sin(t * 12.6) : .56 + .62 * Math.sin(Math.PI * Math.min(1, .08 + t * .92)) ** .8; o.push({ x0: a.q[0], y0: a.q[1], x1: b.q[0], y1: b.q[1], color: tono(hex, entre(r, -.04, .04)), grosor: .66 * l.peso ** .8 * afina * entre(r, .97, 1.03), semilla: Math.round(r() * 1000) / 1000, comba: entre(r, -.03, .03), alto: .13, hundeA: i === 1, hundeB: i === hoyos.length - 1 }); }
-    if (l.suelta) { const z = p[p.length - 1], y = p[Math.max(0, p.length - 5)], d = Math.hypot(z[0] - y[0], z[1] - y[1]) || 1, dx = (z[0] - y[0]) / d, dy = (z[1] - y[1]) / d; for (let k = 1; k < 4; k++) { const X = med(z[0] + dx * k * 1.5), Y = med(z[1] + dy * k * 1.5); o.push({ x0: X, y0: Y, x1: X + dx * .5, y1: Y + dy * .5, color: hex, grosor: .52 - k * .09, semilla: .3, alto: .08 }); } }
+/** Un símbolo en cruces: una sola fila de equis que sigue el trazo, y puntitos sueltos al final. */
+export function enCruces(s: Simbolo, ox: number, oy: number, hilos: string[], esc = 1, volteaX = false, volteaY = false): Hebra[] {
+  const cel = new Map<string, Celda>(); const pon = (x: number, y: number, color: string) => { const k = x + ',' + y; if (!cel.has(k)) cel.set(k, { x, y, color }); };
+  for (const l of [...s.lineas].sort((a, b) => b.peso - a.peso)) {
+    const color = hilos[l.hilo % hilos.length], p = l.p.map(([a, b]) => [ox + (volteaX ? s.w - a : a) * esc, oy + (volteaY ? s.h - b : b) * esc] as P); puntear(p, (x, y) => pon(x, y, color));
+    if (l.suelta) { const z = p[p.length - 1], y = p[Math.max(0, p.length - 8)], d = Math.hypot(z[0] - y[0], z[1] - y[1]) || 1; for (let k = 1; k < 4; k++) pon(Math.round(z[0] + (z[0] - y[0]) / d * k * 2.4), Math.round(z[1] + (z[1] - y[1]) / d * k * 2.4), color); }
   }
-  return o;
+  return cruces([...cel.values()], .47);
 }
