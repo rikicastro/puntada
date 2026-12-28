@@ -1,6 +1,13 @@
 // La caja de hilos. Colores con carácter que aguantan sobre tela cruda y sobre foto en blanco y negro.
 export type Madeja = { id: string; nombre: string; hex: string };
-const f = (l: string) => l.trim().split('\n').map(x => { const [id, hex, ...n] = x.trim().split(' '); return { id, hex, nombre: n.join(' ') }; });
+const f = (l: string) =>
+  l
+    .trim()
+    .split('\n')
+    .map(x => {
+      const [id, hex, ...n] = x.trim().split(' ');
+      return { id, hex, nombre: n.join(' ') };
+    });
 export const HILOS: Madeja[] = f(`
 rojo #c5121f Rojo costura
 granate #7c0f22 Granate

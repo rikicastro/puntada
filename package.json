@@ -7,8 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "prueba": "node --test pruebas/unidad/"
+    "preview": "vite preview"
   },
   "devDependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",

@@ -64,8 +64,9 @@ void main(){
   vec4 t = texture(uTex, clamp(vUV, 0., 1.)) * dentro(vUV);
   float lodBase = textureQueryLodAprox(vUV * uTam);
   float al = uAlto + alza(vUV - aLocal(CAE) * uAlto / (uCaja.zw * 2.));
-  float s = sombra(vUV, al, lodBase) * mix(.54, .34, smoothstep(.1, 2.2, al));
-  float c = sombra(vUV, .10 + uCanto * .5, lodBase) * .42;             // contacto
+  float hay = step(.001, uAlto + uCanto); // una marca plana no da sombra
+  float s = hay * sombra(vUV, al, lodBase) * mix(.54, .34, smoothstep(.1, 2.2, al));
+  float c = hay * sombra(vUV, .10 + uCanto * .5, lodBase) * .42;             // contacto
   float som = 1. - (1. - s) * (1. - c);
   // canto iluminado y canto en sombra
   vec2 d = aLocal(CAE) * max(uCanto, .0) / (uCaja.zw * 2.);
@@ -79,7 +80,10 @@ void main(){
   if (uSoloSombra > .5) { t.a = 0.; col = vec3(0.); }
   vec4 r = vec4(col, t.a) + vec4(.012, .010, .008, 1.) * som * (1. - t.a);
   o = mix(r, vec4(vec3(dot(r.rgb, vec3(.3, .6, .1))) * .5 + vec3(.40, .385, .35) * r.a, r.a) * .55, uApaga) * uOpaco;
-}`.replace('float dentro(', 'float textureQueryLodAprox(vec2 px){ vec2 a = dFdx(px), b = dFdy(px); return max(0., .5 * log2(max(dot(a, a), dot(b, b)))); }\nfloat dentro(');
+}`.replace(
+  'float dentro(',
+  'float textureQueryLodAprox(vec2 px){ vec2 a = dFdx(px), b = dFdy(px); return max(0., .5 * log2(max(dot(a, a), dot(b, b)))); }\nfloat dentro(',
+);
 
 // ---------------------------------------------------------------- hilo
 // Una hebra es un segmento de agujero a agujero (instancias) o una tira curva (malla). La luz es la misma.

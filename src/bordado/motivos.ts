@@ -1,9 +1,18 @@
 // Biblioteca de motivos: rejillas, no imágenes. Cada letra es un hilo: a = principal, b, c, d = los demás. El punto es tela.
 export type Motivo = { id: string; nombre: string; filas: string[]; temas: string[]; propio?: boolean; linea?: boolean };
-const m = (id: string, nombre: string, temas: string, filas: string): Motivo => ({ id, nombre, temas: temas.split(' '), filas: filas.trim().split(/\s+/) });
+const m = (id: string, nombre: string, temas: string, filas: string): Motivo => ({
+  id,
+  nombre,
+  temas: temas.split(' '),
+  filas: filas.trim().split(/\s+/),
+});
 
 export const MOTIVOS: Motivo[] = [
-m('rosa', 'Rosa', 'flor casa regalo', `
+  m(
+    'rosa',
+    'Rosa',
+    'flor casa regalo',
+    `
 ......aaaa.......
 ....aaaaaaaa.....
 ...aaabbbbaaa....
@@ -22,8 +31,13 @@ m('rosa', 'Rosa', 'flor casa regalo', `
 ...cccc.ccc......
 ......cccc.......
 .......cc........
-.......cc........`),
-m('margarita', 'Margarita', 'flor casa planta', `
+.......cc........`,
+  ),
+  m(
+    'margarita',
+    'Margarita',
+    'flor casa planta',
+    `
 ......aaa......
 .....aaaaa.....
 ..aa.aaaaa.aa..
@@ -40,8 +54,13 @@ aaaaabbbbbaaaaa
 .aaaa.aaa.aaaa.
 ..aa.aaaaa.aa..
 .....aaaaa.....
-......aaa......`),
-m('tulipan', 'Tulipán', 'flor casa', `
+......aaa......`,
+  ),
+  m(
+    'tulipan',
+    'Tulipán',
+    'flor casa',
+    `
 .....a...a...a.....
 .....aa.aaa.aa.....
 .....aaaaaaaaa.....
@@ -61,8 +80,13 @@ m('tulipan', 'Tulipán', 'flor casa', `
 .....cccccccc......
 .......ccccc.......
 .........c.........
-.........c.........`),
-m('amapola', 'Amapola', 'flor planta', `
+.........c.........`,
+  ),
+  m(
+    'amapola',
+    'Amapola',
+    'flor planta',
+    `
 .....aaaa.aaaa.....
 ...aaaaaaaaaaaaa...
 ..aaaaaaaaaaaaaaa..
@@ -81,8 +105,13 @@ m('amapola', 'Amapola', 'flor planta', `
 ........ccc...cc...
 .........cccccc....
 .........cc........
-.........cc........`),
-m('estrella-ocho', 'Estrella de ocho puntas', 'estrella musica tecno viaje', `
+.........cc........`,
+  ),
+  m(
+    'estrella-ocho',
+    'Estrella de ocho puntas',
+    'estrella musica tecno viaje',
+    `
 ......a...a......
 .....aa...aa.....
 ....aaa...aaa....
@@ -99,8 +128,13 @@ aaaaabbb.bbbaaaaa
 ...aaaa...aaaa...
 ....aaa...aaa....
 .....aa...aa.....
-......a...a......`),
-m('estrella', 'Estrella', 'estrella regalo juego', `
+......a...a......`,
+  ),
+  m(
+    'estrella',
+    'Estrella',
+    'estrella regalo juego',
+    `
 .........a.........
 .........a.........
 ........aaa........
@@ -116,8 +150,13 @@ aaaaaaaabbbaaaaaaaa
 ....aabaaaaabaa....
 ...aaaaa...aaaaa...
 ...aaa.......aaa...
-..aa...........aa..`),
-m('luna', 'Luna y estrellas', 'estrella noche casa', `
+..aa...........aa..`,
+  ),
+  m(
+    'luna',
+    'Luna y estrellas',
+    'estrella noche casa',
+    `
 ......aaaaa.......
 ....aaaaaa...b....
 ...aaaaa....bbb...
@@ -133,8 +172,13 @@ aaaaaa.....b......
 .aaaaaaaa......aa.
 ..aaaaaaaaaaaaaaa.
 ....aaaaaaaaaaa...
-......aaaaaaa.....`),
-m('pajaro', 'Pájaro', 'pajaro casa', `
+......aaaaaaa.....`,
+  ),
+  m(
+    'pajaro',
+    'Pájaro',
+    'pajaro casa',
+    `
 ............aaaa....
 ...........aaaaaa...
 ..........aaadaaabb.
@@ -152,8 +196,13 @@ aaa.....aaaaaaaa....
 .........d.d........
 .........d.d........
 ....ccccccccccccc...
-..ccc..cc.....cc....`),
-m('gallo', 'Gallo', 'pajaro cocina', `
+..ccc..cc.....cc....`,
+  ),
+  m(
+    'gallo',
+    'Gallo',
+    'pajaro cocina',
+    `
 ...........bb.b.....
 ...........bbbbb....
 ...........aaaa.....
@@ -171,8 +220,13 @@ bb.bbaacccccccaaa...
 .......aaaaaa.......
 .........c.c........
 .........c.c........
-........cc.cc.......`),
-m('golondrina', 'Golondrina', 'pajaro viaje', `
+........cc.cc.......`,
+  ),
+  m(
+    'golondrina',
+    'Golondrina',
+    'pajaro viaje',
+    `
 aa..................
 aaaaa...............
 .aaaaaaa............
@@ -189,8 +243,13 @@ aaaa...aaaaa........
 ......aaaaa.........
 .....aaaa...........
 ....aaa.............
-...aa...............`),
-m('cereza', 'Cerezas', 'fruta cocina', `
+...aa...............`,
+  ),
+  m(
+    'cereza',
+    'Cerezas',
+    'fruta cocina',
+    `
 ...........ccc....
 .........cccccc...
 ........cccccc....
@@ -207,8 +266,13 @@ abbaaaa..aabaaaa..
 aaaaaaa..abbaaaa..
 .aaaaa...aaaaaaa..
 ..aaa.....aaaaa...
-...........aaa....`),
-m('limon', 'Limón', 'fruta cocina', `
+...........aaa....`,
+  ),
+  m(
+    'limon',
+    'Limón',
+    'fruta cocina',
+    `
 .........c........
 .......ccc.ccc....
 ........cccccc....
@@ -225,8 +289,13 @@ bbabbbbbbbbbbbbbb.
 .bbbbbbbbbbbbbbbb.
 ..bbbbbbbbbbbbb...
 ....bbbbbbbbbb....
-......bbbbb.......`),
-m('fresa', 'Fresa', 'fruta cocina', `
+......bbbbb.......`,
+  ),
+  m(
+    'fresa',
+    'Fresa',
+    'fruta cocina',
+    `
 ........c........
 ....cc..c..cc....
 .....ccccccc.....
@@ -243,8 +312,13 @@ m('fresa', 'Fresa', 'fruta cocina', `
 ....aaaaaaaa.....
 .....aabaaa......
 ......aaaa.......
-.......aa........`),
-m('sandia', 'Sandía', 'fruta cocina', `
+.......aa........`,
+  ),
+  m(
+    'sandia',
+    'Sandía',
+    'fruta cocina',
+    `
 aaaaaaaaaaaaaaaaaaaaa
 caaaaaaaaaaaaaaaaaaac
 caaadaaaadaaaadaaaaac
@@ -256,8 +330,13 @@ caaadaaaadaaaadaaaaac
 ....ccaaaaaaaaacc....
 .....cccaaaaaccc.....
 .......ccccccc.......
-.........ccc.........`),
-m('corazon', 'Corazón', 'corazon regalo ropa', `
+.........ccc.........`,
+  ),
+  m(
+    'corazon',
+    'Corazón',
+    'corazon regalo ropa',
+    `
 ...aaaa....aaaa...
 ..aaaaaa..aaaaaa..
 .aaaaaaaaaaaaaaaa.
@@ -273,8 +352,13 @@ aaabaaaaaaaaaaaaaa
 .....aaaaaaaa.....
 ......aaaaaa......
 .......aaaa.......
-........aa........`),
-m('corazon-flor', 'Corazón de flores', 'corazon regalo', `
+........aa........`,
+  ),
+  m(
+    'corazon-flor',
+    'Corazón de flores',
+    'corazon regalo',
+    `
 ....aaa.....aaa....
 ..aa.b.aa.aa.b.aa..
 .a..bbb..a..bbb..a.
@@ -290,8 +374,13 @@ a..ccc...c...ccc..a
 ......a.c.c.a......
 .......a.c.a.......
 ........aca........
-.........a.........`),
-m('lampara', 'Lámpara', 'casa luz', `
+.........a.........`,
+  ),
+  m(
+    'lampara',
+    'Lámpara',
+    'casa luz',
+    `
 ........aaaaa........
 .......aaaaaaa.......
 ......aaaaaaaaa......
@@ -309,8 +398,13 @@ m('lampara', 'Lámpara', 'casa luz', `
 ..........d..........
 ..........d..........
 .......ddddddd.......
-......ddddddddd......`),
-m('bombilla', 'Bombilla', 'luz casa tecno', `
+......ddddddddd......`,
+  ),
+  m(
+    'bombilla',
+    'Bombilla',
+    'luz casa tecno',
+    `
 b.......b.......b
 .b......b......b.
 ..b...........b..
@@ -327,8 +421,13 @@ bb.bbbabbbabbb.bb
 ......ddddd......
 ......ddddd......
 ......ddddd......
-.......ddd.......`),
-m('silla', 'Silla', 'casa mueble', `
+.......ddd.......`,
+  ),
+  m(
+    'silla',
+    'Silla',
+    'casa mueble',
+    `
 ..aaa...........
 ..aaaa..........
 ..aa.aa.........
@@ -347,8 +446,13 @@ m('silla', 'Silla', 'casa mueble', `
 ..aaaaaaaaaaaa..
 ..aa........aa..
 ..aa........aa..
-..aa........aa..`),
-m('sillon', 'Sillón', 'casa mueble', `
+..aa........aa..`,
+  ),
+  m(
+    'sillon',
+    'Sillón',
+    'casa mueble',
+    `
 .....aaaaaaaaaaa.....
 ....aaaaaaaaaaaaa....
 ....aaabaaabaaaba....
@@ -363,8 +467,13 @@ aaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaa
 .aaaaaaaaaaaaaaaaaaa.
 ...dd...........dd...
-...dd...........dd...`),
-m('casa', 'Casa', 'casa', `
+...dd...........dd...`,
+  ),
+  m(
+    'casa',
+    'Casa',
+    'casa',
+    `
 ..............dd...
 .........a....dd...
 ........aaa...dd...
@@ -380,8 +489,13 @@ m('casa', 'Casa', 'casa', `
 ...bbbbbbaabbbbbb..
 ...bbbbbbaabbbbbb..
 ...bbbbbbaabbbbbb..
-.ccccccccccccccccc.`),
-m('taza', 'Taza', 'cocina cafe', `
+.ccccccccccccccccc.`,
+  ),
+  m(
+    'taza',
+    'Taza',
+    'cocina cafe',
+    `
 ......b....b.....
 .....b....b......
 ......b....b.....
@@ -397,8 +511,13 @@ m('taza', 'Taza', 'cocina cafe', `
 .aaaaaaaaaaaaa...
 ..aaaaaaaaaaa....
 ...aaaaaaaaa.....
-ddddddddddddddd..`),
-m('tetera', 'Tetera', 'cocina cafe', `
+ddddddddddddddd..`,
+  ),
+  m(
+    'tetera',
+    'Tetera',
+    'cocina cafe',
+    `
 .........bb..........
 ........aaaa.........
 ......aaaaaaaa.......
@@ -412,8 +531,13 @@ aaaaaaaaaaaaaaaaaa.aa
 ....aaaaaaaaaaaaaaaa.
 .....aaaaaaaaaaaa....
 ......aaaaaaaaaa.....
-.....dddddddddddd....`.replace('..........................', '.....................')),
-m('olla', 'Olla', 'cocina', `
+.....dddddddddddd....`.replace('..........................', '.....................'),
+  ),
+  m(
+    'olla',
+    'Olla',
+    'cocina',
+    `
 .....b...b...b.......
 ......b...b...b......
 .....b...b...b.......
@@ -428,8 +552,13 @@ d.aabaabaabaabaaba.d.
 ddaaaaaaaaaaaaaaaadd.
 ..aaaaaaaaaaaaaaaa...
 ..aaaaaaaaaaaaaaaa...
-...aaaaaaaaaaaaaa....`),
-m('vinilo', 'Vinilo', 'musica', `
+...aaaaaaaaaaaaaa....`,
+  ),
+  m(
+    'vinilo',
+    'Vinilo',
+    'musica',
+    `
 ......ddddddd......
 ....ddddddddddd....
 ...ddd.......ddd...
@@ -448,8 +577,13 @@ ddd.ddaaaaaaadd.ddd
 ..ddd.ddddddd.ddd..
 ...ddd.......ddd...
 ....ddddddddddd....
-......ddddddd......`),
-m('auriculares', 'Auriculares', 'musica tecno', `
+......ddddddd......`,
+  ),
+  m(
+    'auriculares',
+    'Auriculares',
+    'musica tecno',
+    `
 ......aaaaaaa......
 ....aaaaaaaaaaa....
 ...aaaa.....aaaa...
@@ -464,8 +598,13 @@ dbbbb.........bbbbd
 dbbbb.........bbbbd
 dbbbb.........bbbbd
 bbbbb.........bbbbb
-bbbb...........bbbb`),
-m('guitarra', 'Guitarra', 'musica', `
+bbbb...........bbbb`,
+  ),
+  m(
+    'guitarra',
+    'Guitarra',
+    'musica',
+    `
 ................dd..
 ...............dddd.
 ..............ddddd.
@@ -484,8 +623,13 @@ aaabbaaaaaaa........
 aaaabbaaaaa.........
 .aaaabaaaaa.........
 ..aaaaaaaa..........
-....aaaaa...........`),
-m('camara', 'Cámara', 'foto tecno', `
+....aaaaa...........`,
+  ),
+  m(
+    'camara',
+    'Cámara',
+    'foto tecno',
+    `
 .....................
 ...ddd....aaaaa......
 ...ddd...aaaaaaa.....
@@ -500,8 +644,13 @@ ddddddddcccccccdddddd
 dddddddddcccccddddddd
 aaaaaaaddccccddaaaaaa
 aaaaaaaaddddddaaaaaaa
-.aaaaaaaaaaaaaaaaaaa.`.replace('dddddddddcccccdddddd.', 'dddddddddcccccddddddd')),
-m('zapatilla', 'Zapatilla', 'ropa deporte', `
+.aaaaaaaaaaaaaaaaaaa.`.replace('dddddddddcccccdddddd.', 'dddddddddcccccddddddd'),
+  ),
+  m(
+    'zapatilla',
+    'Zapatilla',
+    'ropa deporte',
+    `
 ......................
 ..aaa..aaaa...........
 ..aaaaaaaaaa..........
@@ -516,8 +665,13 @@ m('zapatilla', 'Zapatilla', 'ropa deporte', `
 .dddaaaaaaaaaaaaaacccc
 bbbbbbbbbbbbbbbbbbbbbb
 bbbbbbbbbbbbbbbbbbbbbb
-.dddddddddddddddddddd.`),
-m('camiseta', 'Camiseta', 'ropa', `
+.dddddddddddddddddddd.`,
+  ),
+  m(
+    'camiseta',
+    'Camiseta',
+    'ropa',
+    `
 ....aa.......aa....
 ..aaaaa.....aaaaa..
 .aaaaaaa...aaaaaaa.
@@ -533,8 +687,13 @@ aaaaabbbbbbbbbaaaaa
 .....aaaaaaaaa.....
 .....bbbbbbbbb.....
 .....aaaaaaaaa.....
-.....aaaaaaaaa.....`),
-m('vestido', 'Vestido', 'ropa', `
+.....aaaaaaaaa.....`,
+  ),
+  m(
+    'vestido',
+    'Vestido',
+    'ropa',
+    `
 .....a.....a.....
 .....a.....a.....
 .....aa...aa.....
@@ -552,8 +711,13 @@ m('vestido', 'Vestido', 'ropa', `
 .aaaaaaaaaaaaaaa.
 .aabaaabaaabaaaa.
 aaaaaaaaaaaaaaaaa
-.b.b.b.b.b.b.b.b.`),
-m('gafas', 'Gafas de sol', 'ropa viaje', `
+.b.b.b.b.b.b.b.b.`,
+  ),
+  m(
+    'gafas',
+    'Gafas de sol',
+    'ropa viaje',
+    `
 aa...................aa
 .aaaaaaaaa...aaaaaaaaa.
 .aaaaaaaaaaaaaaaaaaaaa.
@@ -562,8 +726,13 @@ aa...................aa
 .addbbddda...addbbddda.
 .adbbdddda...adbbdddda.
 .aadddddaa...aadddddaa.
-..aaaaaaa.....aaaaaaa..`),
-m('bolso', 'Bolso', 'ropa', `
+..aaaaaaa.....aaaaaaa..`,
+  ),
+  m(
+    'bolso',
+    'Bolso',
+    'ropa',
+    `
 ......ddddddd......
 ....ddd.....ddd....
 ...dd.........dd...
@@ -579,8 +748,13 @@ aaaaaaabbbbbaaaaaaa
 .aaaaaaaaaaaaaaaaa.
 .aaaaaaaaaaaaaaaaa.
 ..aaaaaaaaaaaaaaa..
-..aaaaaaaaaaaaaaa..`),
-m('sombrero', 'Sombrero', 'ropa viaje', `
+..aaaaaaaaaaaaaaa..`,
+  ),
+  m(
+    'sombrero',
+    'Sombrero',
+    'ropa viaje',
+    `
 .......aaaaaaa.......
 ......aaaaaaaaa......
 .....aaaaaaaaaaa.....
@@ -591,8 +765,13 @@ m('sombrero', 'Sombrero', 'ropa viaje', `
 ..aaaaaaaaaaaaaaaaa..
 aaaaaaaaaaaaaaaaaaaaa
 .aaaaaaaaaaaaaaaaaaa.
-....aaaaaaaaaaaaa....`),
-m('libro', 'Libro abierto', 'libro', `
+....aaaaaaaaaaaaa....`,
+  ),
+  m(
+    'libro',
+    'Libro abierto',
+    'libro',
+    `
 ...aaaaaa...aaaaaa...
 .aaa.....a.a.....aaa.
 aa........a........aa
@@ -606,8 +785,13 @@ a..bbb....a..bbbbb..a
 a.........a.........a
 a..aaaaa..a..aaaaa..a
 aaaa....a.a.a....aaaa
-aaaaaaaaaaaaaaaaaaaaa`),
-m('lapiz', 'Lápiz', 'libro arte', `
+aaaaaaaaaaaaaaaaaaaaa`,
+  ),
+  m(
+    'lapiz',
+    'Lápiz',
+    'libro arte',
+    `
 ..............aaa.
 .............aaaaa
 ............dddaaa
@@ -625,8 +809,13 @@ m('lapiz', 'Lápiz', 'libro arte', `
 .ccccbb...........
 .dcccc............
 ddd...............
-dd................`),
-m('planta', 'Planta en maceta', 'planta casa', `
+dd................`,
+  ),
+  m(
+    'planta',
+    'Planta en maceta',
+    'planta casa',
+    `
 ........c.........
 ..cc...ccc...cc...
 .cccc..ccc..cccc..
@@ -644,8 +833,13 @@ cccc..cccc..cccc..
 ....abababab......
 ....aaaaaaaa......
 .....aaaaaa.......
-.....aaaaaa.......`),
-m('cactus', 'Cactus', 'planta casa', `
+.....aaaaaa.......`,
+  ),
+  m(
+    'cactus',
+    'Cactus',
+    'planta casa',
+    `
 .......bb.......
 ......bccb......
 ......cccc......
@@ -664,8 +858,13 @@ ccccccccdccccccc
 ...aaaaaaaaaa...
 ....aaaaaaaa....
 ....aaaaaaaa....
-.....aaaaaa.....`),
-m('hoja', 'Rama', 'planta', `
+.....aaaaaa.....`,
+  ),
+  m(
+    'hoja',
+    'Rama',
+    'planta',
+    `
 ..........cc.....
 .........cccc....
 ........ccccc....
@@ -684,8 +883,13 @@ ccccc.cc....ccc..
 ......cc.........
 ......cc.........
 .....cc..........
-.....cc..........`),
-m('avion', 'Avión', 'viaje', `
+.....cc..........`,
+  ),
+  m(
+    'avion',
+    'Avión',
+    'viaje',
+    `
 .........aa.........
 ........aaaa........
 ........abba........
@@ -703,8 +907,13 @@ bb......aaaa......bb
 ........aaaa........
 ......aaaaaaaa......
 .....aaaaaaaaaa.....
-.....bb..aa..bb.....`),
-m('maleta', 'Maleta', 'viaje', `
+.....bb..aa..bb.....`,
+  ),
+  m(
+    'maleta',
+    'Maleta',
+    'viaje',
+    `
 .......ddddd.......
 ......dd...dd......
 ......d.....d......
@@ -719,8 +928,13 @@ aabbaaaaaaaaaaabbaa
 aabbaaaaaaaaaaabbaa
 aaaaaaaaaaaaaaaaaaa
 .aaaaaaaaaaaaaaaaa.
-..dd...........dd..`),
-m('barco', 'Barco', 'viaje', `
+..dd...........dd..`,
+  ),
+  m(
+    'barco',
+    'Barco',
+    'viaje',
+    `
 .........d.........
 .........dbb.......
 .........dbbbb.....
@@ -736,8 +950,13 @@ ddddddddddddddddddd
 .ddddddddddddddddd.
 ..ddddddddddddddd..
 c...ccc....ccc...cc
-.ccc...cccc...ccc..`),
-m('bici', 'Bicicleta', 'deporte viaje', `
+.ccc...cccc...ccc..`,
+  ),
+  m(
+    'bici',
+    'Bicicleta',
+    'deporte viaje',
+    `
 ...............aaa...
 ......ddd........a...
 .......a.........a...
@@ -750,8 +969,13 @@ d....a.d..a.a.d..a..d
 d...ddddd.aa..d..d..d
 d.....d.aaaa..d.....d
 .d...d.........d...d.
-..ddd...........ddd..`),
-m('mando', 'Mando de consola', 'juego tecno', `
+..ddd...........ddd..`,
+  ),
+  m(
+    'mando',
+    'Mando de consola',
+    'juego tecno',
+    `
 .....................
 ...aaaa.......aaaa...
 ..aaaaaaaaaaaaaaaaa..
@@ -764,8 +988,13 @@ aaaaaadddaaadddaaaaaa
 aaaaaadddaaadddaaaaaa
 aaaaaaa.......aaaaaaa
 aaaaa...........aaaaa
-.aaa.............aaa.`),
-m('reloj', 'Reloj', 'ropa tecno', `
+.aaa.............aaa.`,
+  ),
+  m(
+    'reloj',
+    'Reloj',
+    'ropa tecno',
+    `
 .....ddddd.....
 .....ddddd.....
 .....ddddd.....
@@ -783,8 +1012,13 @@ aabbbbbbbbbbbaa
 ....aaaaaaa....
 .....ddddd.....
 .....ddddd.....
-.....ddddd.....`),
-m('regalo', 'Regalo', 'regalo', `
+.....ddddd.....`,
+  ),
+  m(
+    'regalo',
+    'Regalo',
+    'regalo',
+    `
 ....bbb...bbb....
 ...b...b.b...b...
 ...b....b....b...
@@ -800,8 +1034,13 @@ aaaaaaabbbaaaaaaa
 .aaaaaabbbaaaaaa.
 .aaaaaabbbaaaaaa.
 .aaaaaabbbaaaaaa.
-.aaaaaabbbaaaaaa.`),
-m('sol', 'Sol', 'viaje casa luz', `
+.aaaaaabbbaaaaaa.`,
+  ),
+  m(
+    'sol',
+    'Sol',
+    'viaje casa luz',
+    `
 .........b.........
 ...b.....b.....b...
 ....b....b....b....
@@ -820,8 +1059,13 @@ bbb.bbbbbbbbbbb.bbb
 .....b.......b.....
 ....b....b....b....
 ...b.....b.....b...
-.........b.........`),
-m('pez', 'Pez', 'cocina viaje', `
+.........b.........`,
+  ),
+  m(
+    'pez',
+    'Pez',
+    'cocina viaje',
+    `
 .......aaaaaa........
 .....aaaaaaaaaa....a.
 ...aaaabaaabaaaaa.aa.
@@ -832,8 +1076,13 @@ aaaaabaaabaaabaaaaa..
 ..aaaabaaabaaaaaaaaa.
 ...aaaabaaaaaaa...aa.
 .....aaaaaaaaa.....a.
-.......aaaaa.........`),
-m('mariposa', 'Mariposa', 'flor', `
+.......aaaaa.........`,
+  ),
+  m(
+    'mariposa',
+    'Mariposa',
+    'flor',
+    `
 .....d.........d.....
 ......d.......d......
 .aaaa..d.....d..aaaa.
@@ -848,8 +1097,13 @@ aaabbbbaaadaaabbbbaaa
 .aaacccaa.d.aacccaaa.
 .aacccaaa.d.aaacccaa.
 .aaaaaaa..d..aaaaaaa.
-..aaaaa.......aaaaa..`),
-m('gato', 'Gato', 'casa regalo', `
+..aaaaa.......aaaaa..`,
+  ),
+  m(
+    'gato',
+    'Gato',
+    'casa regalo',
+    `
 .dd.....dd..........
 .ddd...ddd..........
 .ddddddddd..........
@@ -865,8 +1119,13 @@ m('gato', 'Gato', 'casa regalo', `
 ...ddddddddddddddd..
 ...dd.ddddddddd.....
 ...dd.dd.dddddd.....
-..ddd.dd.dddddddd...`),
-m('ordenador', 'Portátil', 'tecno', `
+..ddd.dd.dddddddd...`,
+  ),
+  m(
+    'ordenador',
+    'Portátil',
+    'tecno',
+    `
 ...ddddddddddddddd...
 ...dcccccccccccccd...
 ...dccccccccccbccd...
@@ -879,28 +1138,34 @@ m('ordenador', 'Portátil', 'tecno', `
 ...ddddddddddddddd...
 ..aaaaaaaaaaaaaaaaa..
 .aaabababababababaaa.
-aaaaaaaaaaaaaaaaaaaaa`.replace('ccccccccccccc d', 'cccccccccccccd')),
+aaaaaaaaaaaaaaaaaaaaa`.replace('ccccccccccccc d', 'cccccccccccccd'),
+  ),
 ];
 
 // Una fila mal contada se vería como un hueco: se iguala el ancho y se avisa al desarrollar.
-for (const x of MOTIVOS) { const w = Math.max(...x.filas.map(f => f.length)); if (import.meta.env?.DEV && x.filas.some(f => f.length !== w)) console.debug('ancho desigual', x.id, x.filas.map(f => f.length).join(',')); x.filas = x.filas.map(f => f.padEnd(w, '.')); }
+for (const x of MOTIVOS) {
+  const w = Math.max(...x.filas.map(f => f.length));
+  if (import.meta.env?.DEV && x.filas.some(f => f.length !== w))
+    console.debug('ancho desigual', x.id, x.filas.map(f => f.length).join(','));
+  x.filas = x.filas.map(f => f.padEnd(w, '.'));
+}
 
 /** Cenefas: se repiten a lo largo. `alto` filas por `largo` columnas. */
 export type Cenefa = { id: string; nombre: string; filas: string[] };
 const c = (id: string, nombre: string, filas: string): Cenefa => ({ id, nombre, filas: filas.trim().split(/\s+/) });
 export const CENEFAS: Cenefa[] = [
-c('greca', 'Greca', `aaaaaaa. a.....a. a.aaa.a. a.a.a.a. a.a...a. a.aaaaa.`.replace('a.aaaaa.', 'a.aaaaaa')),
-c('dientes', 'Dientes de sierra', `...a.... ..aaa... .aaaaa.. aaaaaaa. bbbbbbbb`),
-c('ondas', 'Ondas', `..aaa..... .a...a.... a.....a... .......a.a ........a.`),
-c('rombos', 'Rombos', `...a.... ..aba... .ab.ba.. ab...ba. .ab.ba.. ..aba... ...a....`),
-c('flores', 'Florecitas', `..a....... .aba...... ..a...c... ..c..c.... ...cc.....`),
-c('corazones', 'Corazones', `.a.a.... aaaaa... aaaaa..b .aaa.... ..a.....`),
-c('espiga', 'Espiga', `a...a... .a...a.. ..a...a. .a...a.. a...a...`),
-c('cruces', 'Crucecitas', `.a...... aaa..b.. .a......`),
-c('escalera', 'Escalera', `aa...... .aa..... ..aa.... ...aa... ....aa.. .....aa. ......aa`),
-c('hojas', 'Rama de hojas', `..cc.... ...cc... cccccccc .....cc. ....cc..`),
-c('estrellas', 'Estrellas', `a...a..... .a.a...... ..a...bb.. .a.a..bb.. a...a.....`),
-c('cadena', 'Cadena', `.aaa..bbb. a...ab...b a...ab...b .aaa..bbb.`),
-c('puntilla', 'Puntilla', `aaaaaaaaaa a..a..a..a .aa.aa.aa. ....a..... ...aaa.... ....a.....`),
-c('triangulos', 'Triángulos', `aaaaaaabbb .aaaaabbbb ..aaabbbbb ...abbbbbb`),
+  c('greca', 'Greca', `aaaaaaa. a.....a. a.aaa.a. a.a.a.a. a.a...a. a.aaaaa.`.replace('a.aaaaa.', 'a.aaaaaa')),
+  c('dientes', 'Dientes de sierra', `...a.... ..aaa... .aaaaa.. aaaaaaa. bbbbbbbb`),
+  c('ondas', 'Ondas', `..aaa..... .a...a.... a.....a... .......a.a ........a.`),
+  c('rombos', 'Rombos', `...a.... ..aba... .ab.ba.. ab...ba. .ab.ba.. ..aba... ...a....`),
+  c('flores', 'Florecitas', `..a....... .aba...... ..a...c... ..c..c.... ...cc.....`),
+  c('corazones', 'Corazones', `.a.a.... aaaaa... aaaaa..b .aaa.... ..a.....`),
+  c('espiga', 'Espiga', `a...a... .a...a.. ..a...a. .a...a.. a...a...`),
+  c('cruces', 'Crucecitas', `.a...... aaa..b.. .a......`),
+  c('escalera', 'Escalera', `aa...... .aa..... ..aa.... ...aa... ....aa.. .....aa. ......aa`),
+  c('hojas', 'Rama de hojas', `..cc.... ...cc... cccccccc .....cc. ....cc..`),
+  c('estrellas', 'Estrellas', `a...a..... .a.a...... ..a...bb.. .a.a..bb.. a...a.....`),
+  c('cadena', 'Cadena', `.aaa..bbb. a...ab...b a...ab...b .aaa..bbb.`),
+  c('puntilla', 'Puntilla', `aaaaaaaaaa a..a..a..a .aa.aa.aa. ....a..... ...aaa.... ....a.....`),
+  c('triangulos', 'Triángulos', `aaaaaaabbb .aaaaabbbb ..aaabbbbb ...abbbbbb`),
 ];
