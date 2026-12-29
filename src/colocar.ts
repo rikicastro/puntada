@@ -73,6 +73,8 @@ export function huella(c: Cosa, propios: Motivo[]): Huella {
   }
   const w = c.lugar.ancho / 2,
     h = altoDe(c, c.lugar.ancho) / 2;
+  // en una ficha sin foto, lo que se protege es el nombre escrito
+  if (!c.foto) for (let y = -h + 3; y < 0; y += 1.6) for (let x = -w + 3; x < w - 3; x += 1.6) pon(x, y);
   return cierra(hilo, -w, w, -h, h, telas);
 }
 export type Puesta = { h: Huella; x: number; y: number; z: number; c?: Cosa };
