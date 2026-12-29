@@ -13,5 +13,5 @@
 - **Blanco sobre blanco:** a las fotos casi blancas se les fuerza el contraste.
 - **Recorte:** primero se prueba a vaciar el fondo liso, sin descargar nada. Si no lo es, se usa U²-Netp (unos 20 MB la primera vez). Se descartó @imgly por su licencia AGPL.
 - **IA:** `@cf/mistralai/mistral-small-3.1-24b-instruct`, dentro del cupo gratuito de Workers AI. Probada con tres fotos reales y una captura con una instrucción trampa, que ignoró.
-- **Dos ediciones a la vez:** se combinan campo a campo. Si chocan en el mismo campo, gana la última y la otra queda en la ficha para elegir. Mover algo en dos sitios no cuenta como choque.
+- **Dos ediciones a la vez:** se combinan campo a campo. Si chocan en el mismo campo, gana la última y la otra queda en la ficha para elegir. Mover algo en dos sitios no cuenta como choque. Se guardan las dos versiones más recientes: si tres sitios sin conexión cambian el mismo campo, la más antigua se pierde.
 - **Fotos en el dispositivo:** se guardan como bytes y no como Blob, porque Safari los rechaza en modo privado.
