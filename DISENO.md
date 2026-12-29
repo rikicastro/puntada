@@ -39,3 +39,11 @@ Una sola: arriba a la izquierda. Vale para hilo, papel, tela y mercería.
 ## Escala
 
 La unidad es la celda de la tela (distancia entre dos agujeros). Una foto normal mide entre 40 y 60 celdas de ancho. Las puntadas nunca cambian de tamaño ni giran: si la foto crece, caben más.
+
+## Tres rondas de crítica
+
+Capturas de iPhone y de escritorio con 0, 1, 12 y 150 cosas. Los cinco peores defectos de cada ronda, ya corregidos.
+
+1. Tela vacía sosa; tablero diminuto en el iPhone; palabras encima del objetivo de la cámara; fotos lavadas y bloques beis; orillo y ficha poco tejidos.
+2. Un fieltro tapaba un bordado vecino; todo apilado en una columna; la tilde de «mí» flotaba; «Cmd V» en el móvil; bloques de cruces marrones y embarrados.
+3. «Ver todo» cortaba las palabras del borde; la etiqueta de una foto recortada colgaba del aire; la «f» parecía una «l»; blanco sobre blanco invisible; el bordado tapaba el nombre en las fichas sin foto.

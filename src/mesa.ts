@@ -442,8 +442,14 @@ export function verTodo(ya = false) {
     return;
   }
   // en vertical cabría diminuto: se entra más cerca, por la zona donde hay más cosas
-  const r = cajaDe(c),
-    g = hueco(),
+  const r = cajaDe(c);
+  for (const { x, y, h } of puestas()) {
+    r.x0 = Math.min(r.x0, x + h.caja[0] - 2);
+    r.y0 = Math.min(r.y0, y + h.caja[1] - 2);
+    r.x1 = Math.max(r.x1, x + h.caja[2] + 2);
+    r.y1 = Math.max(r.y1, y + h.caja[3] + 2);
+  }
+  const g = hueco(),
     cabe = Math.min(g.w / (r.x1 - r.x0), g.h / (r.y1 - r.y0));
   if (innerWidth >= 820 || cabe > 4.2 || !ya) return viaja(r, { aire: 1.06, max: 11, ya });
   const w = g.w / 4.2,

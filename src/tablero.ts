@@ -224,7 +224,8 @@ export function montar(c: Cosa, pide: PideFoto, propios: Motivo[]): Montada {
       cruz({ x: p.x, y: p.y - 7.9 });
     }
     if (m.tipo === 'etiqueta' && c.precio !== undefined) {
-      const p = de(-sx * (w / 2 - 1.8), sy * (h / 2 - 1.8)),
+      const k = c.tratamiento === 'recorte' ? 0.56 : 1, // en una silueta, la esquina está en el aire
+        p = de(-sx * (w / 2 - 1.8) * k, sy * (h / 2 - 1.8) * k),
         e = M.etiqueta(c.id, dinero(c.precio, c.moneda), m.tono),
         izq = -sx < 0,
         a = izq ? Math.PI - 0.5 : 0.5,

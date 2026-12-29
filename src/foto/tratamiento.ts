@@ -38,7 +38,7 @@ export function revelar(
     d = im.data;
   const r = azar(77);
   // foto casi blanca: se fuerza el contraste para que el producto se distinga del fondo
-  const lo = n.bajo > 130 ? n.bajo - 60 : Math.min(n.bajo, 90) * 0.85,
+  const lo = n.bajo > 130 ? n.bajo - Math.max(14, (n.alto - n.bajo) * 0.9) : Math.min(n.bajo, 90) * 0.85,
     hi = Math.max(n.alto, 150),
     rango = hi - lo;
   const med = Math.min(0.9, Math.max(0.1, (n.medio - lo) / rango));
