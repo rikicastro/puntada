@@ -48,7 +48,29 @@ const PISTAS: [string, RegExp][] = [
   ],
 ];
 export const adivinaCategoria = (t: string) => PISTAS.find(([, r]) => r.test(t))?.[0];
-export function interpreta(p: Pagina): Leido {
+/** «…/p/billy-estanteria-blanco-00263850/» → «Billy estanteria blanco». */
+export function nombreDelLink(u: string): string | undefined {
+  let ruta = new URL(u).pathname;
+  try {
+    ruta = decodeURIComponent(ruta);
+  } catch {
+    /* mal codificado: vale tal cual */
+  }
+  const t = ruta
+    .split('/')
+    .map(q =>
+      q
+        .replace(/\.\w{2,5}$/, '')
+        .replace(/[-_+]+/g, ' ')
+        .replace(/\b[a-z]?\d{5,}\b/gi, '')
+        .trim(),
+    )
+    .filter(q => /[a-záéíóúñ]{3,}.* /i.test(q + ' '))
+    .sort((a, b) => b.length - a.length)[0];
+  return t ? t[0].toUpperCase() + t.slice(1, 90) : undefined;
+}
+/** `pedida` es el link que se pegó: si la tienda ha retirado el producto, suele mandar a otra página. */
+export function interpreta(p: Pagina, pedida = p.url): Leido {
   const o: Leido = {};
   const cosas: Record<string, unknown>[] = [];
   const baja = (v: unknown, n = 0) => {
@@ -121,7 +143,16 @@ export function interpreta(p: Pagina): Leido {
   // una portada o un muro de «¿eres un robot?» solo da el nombre de la tienda: eso no es un producto
   if (!o.nombre || o.nombre.toLowerCase() === o.tienda.toLowerCase() || o.nombre.toLowerCase() === h) delete o.nombre;
   if (!['EUR', 'USD', 'GBP', 'JPY'].includes(o.moneda ?? '')) o.moneda = o.precio && !o.moneda ? 'EUR' : undefined;
-  o.categoria = adivinaCategoria((o.nombre ?? '') + ' ' + (m('og:description', 'description') ?? ''));
+  const ruta = (u: string) => new URL(u).pathname.replace(/\/$/, '').toLowerCase();
+  if (!prod && ruta(pedida) !== ruta(p.url) && !ruta(p.url).endsWith(ruta(pedida).split('/').pop()!)) {
+    o.nombre = nombreDelLink(pedida);
+    delete o.foto;
+    delete o.precio;
+    delete o.moneda;
+  }
+  o.categoria = adivinaCategoria(
+    (o.nombre ?? '') + ' ' + (prod || pedida === p.url ? (m('og:description', 'description') ?? '') : ''),
+  );
   if (!CATEGORIAS.some(c => c.id === o.categoria)) delete o.categoria;
   return o;
 }

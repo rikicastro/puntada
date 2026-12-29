@@ -141,7 +141,12 @@ export function palabra(texto: string, x = 7, grueso = x >= 11): string[] {
         pinta([m + 0.25, 1.42 + h, m + 0.26, 1.42 + h], pluma, false);
       } else if (tilde === 'virgulilla')
         pinta([m - 0.25, 1.42 + h, m, 1.6 + h, m + 0.2, 1.45 + h, m + 0.45, 1.65 + h], pluma, false);
-      else pinta(tilde === 'agudo' ? [m, 1.35 + h, m + 0.2, 1.75 + h] : [m + 0.2, 1.35 + h, m, 1.75 + h], pluma, false);
+      else
+        pinta(
+          tilde === 'agudo' ? [m - 0.12, 1.24 + h, m + 0.04, 1.56 + h] : [m + 0.04, 1.24 + h, m - 0.12, 1.56 + h],
+          pluma,
+          false,
+        );
     }
     // el enlace sale del último trazo que no sea un punto o una barra
     const u =

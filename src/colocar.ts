@@ -16,9 +16,11 @@ export type Huella = {
   y1: number;
   caja: [number, number, number, number];
   puntos: Int16Array;
+  /** Telas y papeles que asoman: centro, medio ancho, medio alto, coseno y seno. También tapan el hilo de abajo. */
+  telas: number[][];
 };
 /** Añade la caja que lo envuelve todo y la lista de casillas ya separada: comparar así es mucho más rápido. */
-function cierra(hilo: Set<number>, x0: number, x1: number, y0: number, y1: number): Huella {
+function cierra(hilo: Set<number>, x0: number, x1: number, y0: number, y1: number, telas: number[][] = []): Huella {
   const puntos = new Int16Array(hilo.size * 2),
     caja: [number, number, number, number] = [x0, y0, x1, y1];
   let i = 0;
@@ -32,7 +34,15 @@ function cierra(hilo: Set<number>, x0: number, x1: number, y0: number, y1: numbe
     caja[2] = Math.max(caja[2], x * 2 + 2);
     caja[3] = Math.max(caja[3], y * 2 + 2);
   }
-  return { hilo, x0, x1, y0, y1, caja, puntos };
+  for (const [x, y, a, b, c, s] of telas) {
+    const w = Math.abs(a * c) + Math.abs(b * s),
+      h = Math.abs(a * s) + Math.abs(b * c);
+    caja[0] = Math.min(caja[0], x - w);
+    caja[1] = Math.min(caja[1], y - h);
+    caja[2] = Math.max(caja[2], x + w);
+    caja[3] = Math.max(caja[3], y + h);
+  }
+  return { hilo, x0, x1, y0, y1, caja, puntos, telas };
 }
 const K = 4096,
   llave = (x: number, y: number) => (y + 2048) * K + x + 2048;
@@ -40,7 +50,8 @@ const nadie = () => Promise.reject(new Error('sin foto'));
 export function huella(c: Cosa, propios: Motivo[]): Huella {
   const q = { ...c, lugar: { ...c.lugar, x: 0, y: 0 } },
     o = montar(q, nadie, propios),
-    hilo = new Set<number>();
+    hilo = new Set<number>(),
+    telas: number[][] = [];
   const pon = (x: number, y: number) => hilo.add(llave(Math.floor(x / 2), Math.floor(y / 2)));
   const raya = (ax: number, ay: number, bx: number, by: number) => {
     const n = Math.ceil(Math.hypot(bx - ax, by - ay) / 1.5) + 1;
@@ -58,10 +69,11 @@ export function huella(c: Cosa, propios: Motivo[]): Huella {
       for (let y = -l.h / 2 + 0.8; y < l.h / 2; y += 1.6)
         for (let x = -l.w / 2 + 0.8; x < l.w / 2; x += 1.6)
           pon(l.x + x * Math.cos(l.giro) - y * Math.sin(l.giro), l.y + x * Math.sin(l.giro) + y * Math.cos(l.giro));
+    else if (!/#/.test(l.estampa.clave)) telas.push([l.x, l.y, l.w / 2, l.h / 2, Math.cos(l.giro), Math.sin(l.giro)]);
   }
   const w = c.lugar.ancho / 2,
     h = altoDe(c, c.lugar.ancho) / 2;
-  return cierra(hilo, -w, w, -h, h);
+  return cierra(hilo, -w, w, -h, h, telas);
 }
 export type Puesta = { h: Huella; x: number; y: number; z: number; c?: Cosa };
 export const puesta = (c: Cosa, propios: Motivo[], h = huella(c, propios)): Puesta => ({
@@ -90,7 +102,12 @@ function estorbo(a: Huella, ax: number, ay: number, b: Huella, bx: number, by: n
     for (let i = 0; i < Q.length; i += 2) {
       const x = (Q[i] - dx) * 2 + 1,
         y = (Q[i + 1] - dy) * 2 + 1;
-      if (x > a.x0 - 1 && x < a.x1 + 1 && y > a.y0 - 1 && y < a.y1 + 1) {
+      if (
+        (x > a.x0 - 1 && x < a.x1 + 1 && y > a.y0 - 1 && y < a.y1 + 1) ||
+        a.telas.some(
+          ([u, v, w, h, c, s]) => Math.abs((x - u) * c + (y - v) * s) < w + 0.5 && Math.abs((y - v) * c - (x - u) * s) < h + 0.5,
+        )
+      ) {
         if (basta) return 1;
         tapado++;
       }
@@ -131,7 +148,10 @@ export function estorba(h: Huella, x: number, y: number, z: number, demas: Puest
 
 /** La misma labor con otras esquinas y medidas, por si la primera no cabe. */
 function variantes(c: Cosa): Cosa[] {
-  const a: Ancla[] = [c.labor.ancla, ...(['ai', 'ad', 'bi', 'bd'] as Ancla[]).filter(k => k !== c.labor.ancla)];
+  const a: Ancla[] = [
+    c.labor.ancla,
+    ...((c.foto ? ['ai', 'ad', 'bi', 'bd'] : ['bi', 'bd']) as Ancla[]).filter(k => k !== c.labor.ancla),
+  ];
   return c.labor.forma === 'bloque' || c.labor.forma === 'nada' ? [c] : a.map(ancla => ({ ...c, labor: { ...c.labor, ancla } }));
 }
 
@@ -145,6 +165,15 @@ export function colocar(c: Cosa, demas: Puesta[], propios: Motivo[], semilla: nu
     cosa: { ...v.cosa, lugar: { ...v.cosa.lugar, x: Math.round(x), y: Math.round(y) } },
     h: v.h,
   });
+  /** Si no cabe donde tocaba: anillos cada vez mayores hasta dar con sitio libre. Siempre lo hay, porque la tela no se acaba. */
+  const alrededor = (ax: number, ay: number) => {
+    for (let R = 0; ; R += 4)
+      for (let k = 0; k < 36; k++) {
+        const x = Math.round(ax + Math.cos(k * 0.1745 + R) * R * 1.35),
+          y = Math.round(ay + Math.sin(k * 0.1745 + R) * R);
+        for (const v of vs) if (!estorba(v.h, x, y, z, demas)) return con(v, x, y);
+      }
+  };
   if (fijo) {
     for (let R = 0; R < 60; R += R < 12 ? 2 : 5)
       for (let k = 0; k < (R ? 10 : 1); k++) {
@@ -153,7 +182,7 @@ export function colocar(c: Cosa, demas: Puesta[], propios: Motivo[], semilla: nu
           y = Math.round(c.lugar.y + Math.sin(a) * R);
         for (const v of R < 16 ? vs.slice(0, 1) : vs) if (!estorba(v.h, x, y, z, demas)) return con(v, x, y);
       }
-    return con(vs[0], c.lugar.x, c.lugar.y);
+    return alrededor(c.lugar.x, c.lugar.y);
   }
   if (!demas.length) return con(vs[0], 0, 0);
   const h = altoDe(c, w);
@@ -162,6 +191,11 @@ export function colocar(c: Cosa, demas: Puesta[], propios: Motivo[], semilla: nu
   const At = cajas.reduce((s, b) => s + b.w * b.h, 0),
     cx = cajas.reduce((s, b) => s + b.x * b.w * b.h, 0) / At,
     cy = cajas.reduce((s, b) => s + b.y * b.w * b.h, 0) / At;
+  // el conjunto tiende a ser algo más ancho que alto: llena un monitor y en el móvil se recorre
+  const L = Math.min(...cajas.map(b => b.x - b.w / 2)),
+    R = Math.max(...cajas.map(b => b.x + b.w / 2)),
+    T = Math.min(...cajas.map(b => b.y - b.h / 2)),
+    B = Math.max(...cajas.map(b => b.y + b.h / 2));
   const cand: { x: number; y: number; n: number }[] = [];
   for (let i = 0; i < 1500; i++) {
     const b = cajas[Math.floor(r() * cajas.length)],
@@ -180,27 +214,17 @@ export function colocar(c: Cosa, demas: Puesta[], propios: Motivo[], semilla: nu
       } else if (ox > -4 && oy > -4) roza += 0.6;
     }
     if (tapa > 0.2) continue;
-    cand.push({ x, y, n: Math.min(roza, 3) * 13 - Math.hypot((x - cx) / 1.45, y - cy) + r() * 9 });
+    const W = Math.max(R, x + w / 2) - Math.min(L, x - w / 2),
+      H = Math.max(B, y + h / 2) - Math.min(T, y - h / 2),
+      deforma = Math.max(0, H * 1.35 - W) + Math.max(0, W - H * 1.75);
+    cand.push({ x, y, n: Math.min(roza, 3) * 13 - Math.hypot((x - cx) / 1.45, y - cy) - deforma * 0.6 + r() * 9 });
   }
   cand.sort((a, b) => b.n - a.n);
-  let peor = { v: vs[0], x: cx + 200, y: cy, e: Infinity };
   const n = Math.min(700, cand.length);
   for (let i = 0; i < n; i++)
     for (const v of vs)
       if (!estorba(v.h, Math.round(cand[i].x), Math.round(cand[i].y), z, demas)) return con(v, cand[i].x, cand[i].y);
-  for (const p of cand.slice(0, 24))
-    for (const v of vs) {
-      const e = estorba(v.h, Math.round(p.x), Math.round(p.y), z, demas, false);
-      if (e < peor.e) peor = { v, x: p.x, y: p.y, e };
-    }
-  // no cabe pegada: se aparta en línea recta hasta que no estorbe
-  const d = Math.hypot(peor.x - cx, peor.y - cy) || 1;
-  for (let k = 0; k < 120; k += 3) {
-    const x = peor.x + ((peor.x - cx) / d) * k,
-      y = peor.y + ((peor.y - cy) / d) * k;
-    if (!estorba(peor.v.h, Math.round(x), Math.round(y), z, demas)) return con(peor.v, x, y);
-  }
-  return con(peor.v, peor.x, peor.y);
+  return alrededor(cx, cy);
 }
 
 /** Huella de un bordado grande, sin foto debajo que tape nada. */

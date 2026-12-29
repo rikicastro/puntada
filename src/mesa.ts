@@ -276,6 +276,8 @@ export async function ponBordado(b: Bordado): Promise<void> {
     q,
     D.vivas().filter(c => c.estado !== 'descosido'),
   );
+  const [x0, y0, x1, y1] = h.caja;
+  viaja({ x0: q.x + x0, y0: q.y + y0, x1: q.x + x1, y1: q.y + y1 }, { aire: 1.6, max: Math.max(6, lienzo.cam.zoom) });
   await cose(q.id, () => D.guarda([], undefined, [q]), { segundos: 2.8 });
 }
 /** Tras fundir cambios de otro sitio puede haber hilos cruzados: se aparta lo último que llegó. */

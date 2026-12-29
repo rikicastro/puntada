@@ -7,7 +7,7 @@ import { semillaDe } from '../bordado/semilla';
 import { pequena, prepara } from '../foto/entrada';
 import { buscaSitio, cose, encima, giroDe, pideFoto, repasaGrandes, verCosa } from '../mesa';
 import { tamano } from '../tablero';
-import { adivinaCategoria, interpreta, numero, type Leido } from '../tienda';
+import { adivinaCategoria, interpreta, nombreDelLink, numero, type Leido } from '../tienda';
 import { costura } from './costura';
 import { D } from './comun';
 import { abre, avisa, campo, cierraHoja, elegirArchivo, h } from './dom';
@@ -78,7 +78,9 @@ export function anadir(empieza?: File | string) {
       },
       'Elegir foto o captura',
     ),
-    h('p', { class: 'nota', style: 'margin-top:10px' }, 'O pégala aquí mismo con Cmd V.'),
+    ...(matchMedia('(pointer: fine)').matches
+      ? [h('p', { class: 'nota', style: 'margin-top:10px' }, 'O pégala aquí mismo con Cmd V.')]
+      : []),
   ]);
   if (empieza instanceof File) formulario(vacia(), { foto: empieza });
   else if (empieza) {
@@ -216,7 +218,7 @@ function formulario(c: Cosa, trae: { link?: string; nombre?: string; foto?: File
       const p = await (await pide('/leer', { method: 'POST', body: JSON.stringify({ url: conHttp(c.link) }) }, 25000)).json();
       if (!vivo) return;
       if (p.estado >= 400) throw new Error('Esta tienda no deja leer la página');
-      const l = interpreta(p);
+      const l = interpreta(p, conHttp(c.link));
       if (tienda.value === host && l.tienda) tienda.value = '';
       rellena(l);
       if (!tienda.value) tienda.value = host;
@@ -233,6 +235,8 @@ function formulario(c: Cosa, trae: { link?: string; nombre?: string; foto?: File
         if (b || l.nombre) await conIA(b, l.nombre);
       } else estado.textContent = c.foto ? '' : 'No he podido traer la foto. Puedes poner una captura.';
     } catch (e) {
+      const n = nombreDelLink(conHttp(c.link));
+      if (vivo && n) rellena({ nombre: n, categoria: adivinaCategoria(n) });
       estado.className = 'nota mal';
       estado.textContent = (e as Error).message + '. Ponlo a mano o sube una captura.';
     }

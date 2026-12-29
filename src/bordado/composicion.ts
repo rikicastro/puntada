@@ -559,7 +559,7 @@ export function proponer(
 ): Labor[] {
   const r = azar((parseInt(c.id.slice(-5), 36) || 1) * 31 + tanda * 977);
   const semilla = () => Math.floor(r() * 1e9);
-  const anclas: Ancla[] = ['ai', 'ad', 'bi', 'bd'];
+  const anclas: Ancla[] = c.foto ? ['ai', 'ad', 'bi', 'bd'] : ['bi', 'bd']; // en una ficha, el nombre va escrito arriba
   const mir = img && mirar(img);
   const orden = mir ? [...anclas].sort((a, b) => peso(mir, a) - peso(mir, b)) : [...anclas].sort(() => r() - 0.5);
   const ancla = (k: number) => orden[k % orden.length];
@@ -646,7 +646,13 @@ export function proponer(
   ];
   const viva = mir ? viveza(mir) : 0;
   const formas = ruedas[tanda % ruedas.length].map(f =>
-    f === 'bloque' && (viva < 17 || c.tratamiento === 'recorte') ? (img ? ('linea' as const) : ('cruz' as const)) : f,
+    f === 'nada' && c.tratamiento === 'recorte' // sin esquinas de papel no hay dónde dar las cruces que la sujetan
+      ? ('cruz' as const)
+      : f === 'bloque' && (viva < 24 || c.tratamiento === 'recorte')
+        ? img
+          ? ('linea' as const)
+          : ('cruz' as const)
+        : f,
   );
   return formas.map((f, k) => menu[f](k));
 }
